@@ -56,6 +56,8 @@
     <Compile Include="Program.cs" />
     <Compile Include="Models\Productos.cs" />
     <Compile Include="Data\InventarioContext.cs" />
+    <Compile Include="Repositories\IProductoRepositorio.cs" />
+    <Compile Include="Repositories\ProductoRepositorio.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
