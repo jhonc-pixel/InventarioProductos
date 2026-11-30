@@ -7,7 +7,7 @@ namespace InventarioProductos
 {
     public partial class Form1 : Form
     {
-        // El formulario trabaja contra la interfaz, no contra Entity Framework.
+
         private readonly IProductoRepositorio _repo = new ProductoRepositorio();
 
         public Form1()
@@ -20,7 +20,6 @@ namespace InventarioProductos
             Ejecutar(CargarProductos);
         }
 
-        // ---------- CREATE ----------
         private void btnAgregar_Click(object sender, EventArgs e)
         {
             Ejecutar(() =>
@@ -40,13 +39,11 @@ namespace InventarioProductos
             });
         }
 
-        // ---------- READ (todos) ----------
         private void btnListar_Click(object sender, EventArgs e)
         {
             Ejecutar(CargarProductos);
         }
 
-        // ---------- READ (por Id) ----------
         private void btnBuscar_Click(object sender, EventArgs e)
         {
             int id;
@@ -66,7 +63,6 @@ namespace InventarioProductos
             });
         }
 
-        // ---------- UPDATE ----------
         private void btnActualizar_Click(object sender, EventArgs e)
         {
             int id;
@@ -88,7 +84,6 @@ namespace InventarioProductos
             });
         }
 
-        // ---------- DELETE ----------
         private void btnEliminar_Click(object sender, EventArgs e)
         {
             int id;
@@ -120,7 +115,6 @@ namespace InventarioProductos
             LimpiarCampos();
         }
 
-        // Al hacer clic en una fila, sus datos pasan a los campos
         private void dgvProductos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
@@ -128,7 +122,6 @@ namespace InventarioProductos
             if (p != null) MostrarEnCampos(p);
         }
 
-        // ---------- Métodos auxiliares ----------
 
         private void CargarProductos()
         {
@@ -174,7 +167,6 @@ namespace InventarioProductos
             return false;
         }
 
-        // Muestra cualquier error (validación o conexión) sin cerrar la aplicación
         private void Ejecutar(Action accion)
         {
             try
@@ -191,6 +183,11 @@ namespace InventarioProductos
                 MessageBox.Show("Error con la base de datos:\n" + ex.GetBaseException().Message, "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void grpDatos_Enter(object sender, EventArgs e)
+        {
+
         }
     }
 }
